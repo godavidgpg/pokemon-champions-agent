@@ -26,7 +26,8 @@ function loadEnvFile(path: string): void {
     ) {
       val = val.slice(1, -1);
     }
-    if (process.env[key] === undefined) process.env[key] = val;
+    // .env 를 권위 있는 값으로 취급 (셸에 다른 키가 떠 있어도 프로젝트 .env 우선)
+    process.env[key] = val;
   }
 }
 

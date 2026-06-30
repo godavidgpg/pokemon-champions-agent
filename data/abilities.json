@@ -1,0 +1,18 @@
+{
+  "_comment": "특성 DB. 엔진이 읽는 필드: immuneTypes(해당 타입 데미지 0), multiscaleFull(풀피 0.5배), absorbType(흡수). 나머지는 정보용 notes.",
+  "rough_skin":       { "id": "rough_skin", "name_ko": "까칠한피부", "notes": "접촉 시 1/8 반사" },
+  "sand_veil":        { "id": "sand_veil", "name_ko": "모래숨기", "notes": "모래날씨 회피 1.25배" },
+  "multiscale":       { "id": "multiscale", "name_ko": "멀티스케일", "multiscaleFull": true, "notes": "HP 풀이면 받는 피해 0.5배" },
+  "inner_focus":      { "id": "inner_focus", "name_ko": "정신력", "notes": "풀죽음 무효 / 위협 무효" },
+  "intimidate":       { "id": "intimidate", "name_ko": "위협", "intimidate": true, "notes": "등장 시 상대 공격 1랭크 down" },
+  "levitate":         { "id": "levitate", "name_ko": "부유", "immuneTypes": ["Ground"], "notes": "땅 면역" },
+  "regenerator":      { "id": "regenerator", "name_ko": "재생력", "notes": "교체 시 HP 1/3 회복" },
+  "effect_spore":     { "id": "effect_spore", "name_ko": "포자", "notes": "접촉 시 상태이상 확률" },
+  "good_as_gold":     { "id": "good_as_gold", "name_ko": "황금몸", "blocksStatusMoves": true, "notes": "변화기 전부 무효" },
+  "supreme_overlord": { "id": "supreme_overlord", "name_ko": "대장의위엄", "notes": "쓰러진 아군 수만큼 공/특공 10%씩 상승" },
+  "defiant":          { "id": "defiant", "name_ko": "오기", "notes": "능력 하락 시 공격 2랭크 up" },
+  "protosynthesis":   { "id": "protosynthesis", "name_ko": "고대활성", "protosynthesis": true, "notes": "날씨 햇빛/부스트에너지 시 최고 능력치 1.3배(속도 1.5배)" },
+  "flash_fire":       { "id": "flash_fire", "name_ko": "타오르는불꽃", "immuneTypes": ["Fire"], "notes": "불꽃 흡수 후 자속 1.5배" },
+  "sand_stream":      { "id": "sand_stream", "name_ko": "모래날림", "setsWeather": "sand" },
+  "drought":          { "id": "drought", "name_ko": "가뭄", "setsWeather": "sun" }
+}

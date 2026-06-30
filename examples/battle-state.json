@@ -1,0 +1,46 @@
+{
+  "regulation": "M-B",
+  "format": "singles",
+  "field": {
+    "weather": null,
+    "terrain": null,
+    "trickRoom": 0,
+    "tailwindSelf": 0,
+    "tailwindOpp": 0
+  },
+  "self": {
+    "active": {
+      "species": "garchomp",
+      "level": 50,
+      "item": "choice_scarf",
+      "tera": "Fire",
+      "teraActive": false,
+      "moves": ["earthquake", "scaleshot", "outrage", "stoneedge"],
+      "ev": { "atk": 252, "def": 4, "spe": 252 },
+      "nature": { "plus": "spe", "minus": "spa" },
+      "hpCur": 215,
+      "hpMax": 215,
+      "boosts": {},
+      "status": null
+    },
+    "bench": [
+      { "species": "gholdengo", "level": 50, "moves": [] },
+      { "species": "amoonguss", "level": 50, "moves": [] }
+    ]
+  },
+  "opp": {
+    "active": {
+      "species": "heatran",
+      "level": 50,
+      "item": "leftovers",
+      "moves": [],
+      "hpPct": 100,
+      "boosts": {},
+      "status": null,
+      "tera": "Grass",
+      "teraActive": false,
+      "revealed_moves": ["flamethrower"]
+    },
+    "teamRemaining": ["flutter_mane", "kingambit", "landorus_therian"]
+  }
+}

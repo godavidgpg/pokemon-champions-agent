@@ -1,0 +1,109 @@
+# 포켓몬 챔피언스 전략 코치 — 추론 엔진 (Phase 0–1)
+
+> 내 6마리·상대 6마리를 입력받아 **최적 3마리 선출**을 추천하고, 배틀이 진행되는 동안 **상황을 인식해 다음 행동을 추천**하는 실시간 코칭 에이전트의 **두뇌(헤드리스 엔진)**.
+>
+> 기획서의 권장대로 **Phase 0–1(지식베이스 + 계산·추론 코어)** 을 먼저 구현했습니다. 인식/오버레이 같은 입출력 레이어가 없어도 *"JSON을 넣으면 올바른 추천이 나오는 엔진"* 이 CLI로 검증됩니다.
+
+자연어 해설은 **Upstage Solar (`solar-pro3`)** API로 생성합니다. 단, **수치 계산은 절대 LLM에 맡기지 않고** 결정론적 엔진이 담당합니다 — LLM은 "근거 설명·예측·블러핑 판단"만.
+
+---
+
+## ✅ Upstage API 사용 가능 여부
+
+**가능합니다.** Upstage Solar는 OpenAI 호환 API(`https://api.upstage.ai/v1`)이며, 본 프로젝트는 이를 그대로 사용합니다.
+
+| 용도 | 모델 | 본 프로젝트 적용 |
+|---|---|---|
+| 선출/턴 해설 (자연어 추론) | `solar-pro3` (최신 `solar-pro4-preview`도 가용) | ✅ 구현됨 (`src/llm/`) |
+| 미관측 정보 임베딩 보정 | `solar-embedding-1-large-passage` | 🔜 메타 레이어(§2-C) 확장 지점 |
+| HP/화면 OCR (Perception) | Upstage **Document OCR / Document Parse** | 🔜 Phase 3 인식 레이어 후보 |
+
+이미 검증된 동작 — `solar-pro3` 라이브 호출로 코치 해설이 생성됩니다(아래 예시).
+
+---
+
+## 빠른 시작
+
+```bash
+npm install
+
+# 1) 단일 데미지 계산 (LLM 불필요)
+npm run calc -- garchomp earthquake heatran
+
+# 2) 선출 추천
+npm run pick -- examples/team-preview.json
+
+# 3) 턴 추천
+npm run advise -- examples/battle-state.json
+
+# 테스트
+npm test
+```
+
+### API 키 설정 (선택 — 해설 레이어용)
+
+```bash
+cp .env.example .env
+# .env 를 열어 UPSTAGE_API_KEY 를 채웁니다. (절대 커밋 금지: .env 는 .gitignore 처리됨)
+```
+
+키가 없으면 엔진은 **순수 수치 모드**로 동작합니다(추천·확률은 그대로, 자연어 해설만 생략). `--no-llm` 플래그로 강제 비활성화할 수 있습니다.
+
+---
+
+## 무엇이 들어있나 (기획서 → 코드 매핑)
+
+| 기획서 | 모듈 | 설명 |
+|---|---|---|
+| §3 데미지 = 난수 | `src/engine/damage.ts` | 본가 공식 계승, **16 난수 롤 배열** 반환 + 확정/난수 N타 확률(DP 합성) |
+| §4 타입 상성표 | `src/engine/typechart.ts` + `data/typechart.json` | 18×18, 테라 반영 |
+| 실능력치 | `src/engine/stats.ts` | 레벨50 스탯 공식, 성격·EV·도구 배율·랭크·마비 |
+| §2-B-3 스피드 라인 | `src/engine/speed.ts` | 스카프·순풍·트릭룸·마비 반영 선공 판정 |
+| §2-A 선출 | `src/engine/teampick.ts` | 내3×상대6 매트릭스 → 위협 커버리지 최적 3선출 + 승리조건 |
+| §2-B 배틀 | `src/engine/turn.ts` | 전 기술 데미지·선공·위협·교체까지 점수화 → Top 추천 + 한 줄 근거 |
+| §5-3 LLM 해설 | `src/llm/` | Solar `solar-pro3` 자연어 해설 (수치는 그대로 인용) |
+| §4 지식베이스 | `data/*.json` | 종족값·기술·특성·도구·레귤레이션 시드 DB |
+
+### 아키텍처 (기획서 §5)
+
+```
+[BattleState/TeamPreview JSON]
+        │  (Perception 레이어 자리 — Phase 3+에서 화면 인식이 이 JSON을 채움)
+        ▼
+[결정론적 수치 엔진]  ── damage / speed / matchup / teampick / turn
+        │  근거 JSON (확정·난수 %, 커버리지, 선공)
+        ▼
+[Solar 해설 레이어]   ── 자연어 한 줄/문단 (수치 불변)
+        ▼
+[CLI 출력]            ── 카드/한 줄 룰 (§6-3)
+```
+
+---
+
+## 데이터 정확성 메모
+
+- 종족값은 본가(SV) 기준 시드 12종(`data/pokemon.json`). 실서비스는 PokéAPI / pokemon-zone 전체 데이터로 교체합니다(기획서 §4).
+- 데미지 공식은 본가 라운딩(소수부 >0.5 올림)과 적용 순서(weather→crit→random→STAB→상성→화상→기타)를 따릅니다. 프로덕션에서는 `@smogon/calc` 어댑터로 교체 가능하도록 입출력을 분리했습니다.
+
+검증 예: `한카리아스(공182) 지진 → 히드런(방126/HP198)` = **328~388 (165.7%~196%) 확정 1타, 4배** — 본가 계산기와 일치.
+
+---
+
+## 로드맵 (기획서 §7)
+
+- **Phase 0–1 (현재 레포)**: 지식베이스 + 계산·추론 코어 + CLI 검증 ✅
+- **Phase 2**: Android Tier 0/1 — 스크린샷 1탭 인식 + 오버레이 + TTS
+- **Phase 3**: 자동 트리거(perceptual hash) + HP OCR(Upstage Document OCR 후보)
+- **Phase 4**: 배틀 전반 인식 + 정보전 메타 레이어(임베딩)
+- **Phase 5**: 더블(2v2)
+
+---
+
+## 보안
+
+- API 키는 **환경변수/`.env`** 로만 주입하며 코드·데이터에 하드코딩하지 않습니다.
+- `.env`, `*.key` 는 `.gitignore` 로 커밋에서 제외됩니다. 커밋 전 키 노출이 없음을 확인했습니다.
+
+## 라이선스
+
+MIT. 포켓몬 관련 명칭·데이터의 권리는 각 권리자에게 있으며 본 저장소는 비공식 학습·연구용입니다.

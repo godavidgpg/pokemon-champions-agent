@@ -1,0 +1,16 @@
+{
+  "_comment": "현재 적용 레귤레이션. allowed 가 비어있으면 전체 허용으로 간주.",
+  "current": "M-B",
+  "format": "singles",
+  "level": 50,
+  "regulations": {
+    "M-B": {
+      "label": "싱글 시즌 M-B",
+      "mega_allowed": true,
+      "tera_allowed": true,
+      "restricted_limit": 0,
+      "banned": [],
+      "allowed": []
+    }
+  }
+}

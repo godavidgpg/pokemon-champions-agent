@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# secrets — NEVER commit API keys
+.env
+.env.local
+*.key
+
+# build output
+dist/
+*.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

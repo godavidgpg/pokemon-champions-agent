@@ -1,0 +1,21 @@
+{
+  "regulation": "M-B",
+  "format": "singles",
+  "pickCount": 3,
+  "myTeam": [
+    { "species": "garchomp", "level": 50, "moves": [] },
+    { "species": "gholdengo", "level": 50, "moves": [] },
+    { "species": "great_tusk", "level": 50, "moves": [] },
+    { "species": "rotom_wash", "level": 50, "moves": [] },
+    { "species": "dragonite", "level": 50, "moves": [] },
+    { "species": "amoonguss", "level": 50, "moves": [] }
+  ],
+  "oppTeam": [
+    { "species": "flutter_mane", "level": 50, "moves": [] },
+    { "species": "kingambit", "level": 50, "moves": [] },
+    { "species": "heatran", "level": 50, "moves": [] },
+    { "species": "landorus_therian", "level": 50, "moves": [] },
+    { "species": "tyranitar", "level": 50, "moves": [] },
+    { "species": "charizard_mega_y", "level": 50, "moves": [] }
+  ]
+}

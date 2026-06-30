@@ -1,0 +1,34 @@
+{
+  "name": "pokemon-champions-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "포켓몬 챔피언스 실시간 전략 코칭 에이전트 — Phase 0~1 헤드리스 추론 엔진 (Upstage Solar 기반)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pick": "tsx src/cli/pick.ts",
+    "advise": "tsx src/cli/advise.ts",
+    "calc": "tsx src/cli/calc.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "pokemon",
+    "champions",
+    "vgc",
+    "damage-calc",
+    "upstage",
+    "solar",
+    "ai-coach"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

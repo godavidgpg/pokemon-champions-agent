@@ -10,12 +10,12 @@
   },
   "self": {
     "active": {
-      "species": "garchomp",
+      "species": "한카리아스",
       "level": 50,
       "item": "choice_scarf",
       "tera": "Fire",
       "teraActive": false,
-      "moves": ["earthquake", "scaleshot", "outrage", "stoneedge"],
+      "moves": ["지진", "스케일샷", "역린", "스톤에지"],
       "ev": { "atk": 252, "def": 4, "spe": 252 },
       "nature": { "plus": "spe", "minus": "spa" },
       "hpCur": 215,
@@ -24,13 +24,13 @@
       "status": null
     },
     "bench": [
-      { "species": "gholdengo", "level": 50, "moves": [] },
-      { "species": "amoonguss", "level": 50, "moves": [] }
+      { "species": "타부자고", "level": 50, "moves": [] },
+      { "species": "모지헝", "level": 50, "moves": [] }
     ]
   },
   "opp": {
     "active": {
-      "species": "heatran",
+      "species": "히드런",
       "level": 50,
       "item": "leftovers",
       "moves": [],
@@ -39,8 +39,8 @@
       "status": null,
       "tera": "Grass",
       "teraActive": false,
-      "revealed_moves": ["flamethrower"]
+      "revealed_moves": ["화염방사"]
     },
-    "teamRemaining": ["flutter_mane", "kingambit", "landorus_therian"]
+    "teamRemaining": ["디오라네", "악비크니프", "랜드로스(영물폼)"]
   }
 }

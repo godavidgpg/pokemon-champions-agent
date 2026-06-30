@@ -3,19 +3,19 @@
   "format": "singles",
   "pickCount": 3,
   "myTeam": [
-    { "species": "garchomp", "level": 50, "moves": [] },
-    { "species": "gholdengo", "level": 50, "moves": [] },
-    { "species": "great_tusk", "level": 50, "moves": [] },
-    { "species": "rotom_wash", "level": 50, "moves": [] },
-    { "species": "dragonite", "level": 50, "moves": [] },
-    { "species": "amoonguss", "level": 50, "moves": [] }
+    { "species": "한카리아스", "level": 50, "moves": [] },
+    { "species": "타부자고", "level": 50, "moves": [] },
+    { "species": "위대한엄니", "level": 50, "moves": [] },
+    { "species": "로토무(워시롬)", "level": 50, "moves": [] },
+    { "species": "망나뇽", "level": 50, "moves": [] },
+    { "species": "모지헝", "level": 50, "moves": [] }
   ],
   "oppTeam": [
-    { "species": "flutter_mane", "level": 50, "moves": [] },
-    { "species": "kingambit", "level": 50, "moves": [] },
-    { "species": "heatran", "level": 50, "moves": [] },
-    { "species": "landorus_therian", "level": 50, "moves": [] },
-    { "species": "tyranitar", "level": 50, "moves": [] },
-    { "species": "charizard_mega_y", "level": 50, "moves": [] }
+    { "species": "디오라네", "level": 50, "moves": [] },
+    { "species": "악비크니프", "level": 50, "moves": [] },
+    { "species": "히드런", "level": 50, "moves": [] },
+    { "species": "랜드로스(영물폼)", "level": 50, "moves": [] },
+    { "species": "마기라스", "level": 50, "moves": [] },
+    { "species": "메가리자몽Y", "level": 50, "moves": [] }
   ]
 }

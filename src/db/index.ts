@@ -45,17 +45,41 @@ export interface RegulationFile {
 }
 export const regulationFile = readJson<RegulationFile>("regulation.json");
 
+// 한국어 이름 → 영문 id 역인덱스 (공백 무시). 한국어 id 입력을 그대로 허용한다.
+const speciesByKo: Record<string, string> = {};
+for (const [id, s] of Object.entries(speciesDict)) {
+  speciesByKo[s.name_ko] = id;
+  speciesByKo[s.name_ko.replace(/\s+/g, "")] = id;
+}
+const moveByKo: Record<string, string> = {};
+for (const [id, m] of Object.entries(moveDict)) {
+  moveByKo[m.name_ko] = id;
+  moveByKo[m.name_ko.replace(/\s+/g, "")] = id;
+}
+
+/** 영문 id 또는 한국어 이름을 받아 영문 id 로 정규화. */
+export function resolveSpeciesId(input: string): string {
+  const key = input.trim();
+  if (speciesDict[key]) return key;
+  return speciesByKo[key] ?? speciesByKo[key.replace(/\s+/g, "")] ?? key;
+}
+export function resolveMoveId(input: string): string {
+  const key = input.trim();
+  if (moveDict[key]) return key;
+  return moveByKo[key] ?? moveByKo[key.replace(/\s+/g, "")] ?? key;
+}
+
 export const db = {
   species(id: string): SpeciesData {
-    const s = speciesDict[id];
+    const s = speciesDict[resolveSpeciesId(id)];
     if (!s) throw new Error(`Unknown species: ${id}`);
     return s;
   },
   hasSpecies(id: string): boolean {
-    return id in speciesDict;
+    return resolveSpeciesId(id) in speciesDict;
   },
   move(id: string): Move {
-    const m = moveDict[id];
+    const m = moveDict[resolveMoveId(id)];
     if (!m) throw new Error(`Unknown move: ${id}`);
     return m;
   },

@@ -27,8 +27,8 @@
 ```bash
 npm install
 
-# 1) 단일 데미지 계산 (LLM 불필요)
-npm run calc -- garchomp earthquake heatran
+# 1) 단일 데미지 계산 (LLM 불필요) — 한국어 이름 그대로 입력 가능
+npm run calc -- 한카리아스 지진 히드런
 
 # 2) 선출 추천
 npm run pick -- examples/team-preview.json
@@ -39,6 +39,8 @@ npm run advise -- examples/battle-state.json
 # 테스트
 npm test
 ```
+
+> **한국어 이름 지원**: 포켓몬/기술 id 는 영문(`garchomp`, `earthquake`)과 한국어(`한카리아스`, `지진`) 둘 다 입력할 수 있습니다. JSON 입력 파일에서도 마찬가지입니다. 등록 목록은 `npm run calc` 를 인자 없이 실행하면 한국어로 출력됩니다.
 
 ### API 키 설정 (선택 — 해설 레이어용)
 

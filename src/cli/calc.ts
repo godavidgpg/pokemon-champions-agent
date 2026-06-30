@@ -13,8 +13,9 @@ function main() {
   const [, , atkId, moveId, defId] = process.argv;
   if (!atkId || !moveId || !defId) {
     console.error("사용법: npm run calc -- <공격포켓몬> <기술> <방어포켓몬>");
-    console.error("예시:   npm run calc -- garchomp earthquake heatran");
-    console.error("\n등록된 포켓몬:", db.allSpecies().map((s) => s.id).join(", "));
+    console.error("예시:   npm run calc -- 한카리아스 지진 히드런");
+    console.error("\n등록된 포켓몬:");
+    for (const s of db.allSpecies()) console.error(`  ${s.name_ko}  (= ${s.id})`);
     process.exit(1);
   }
 

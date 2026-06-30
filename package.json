@@ -12,6 +12,7 @@
     "advise": "tsx src/cli/advise.ts",
     "calc": "tsx src/cli/calc.ts",
     "recognize": "tsx src/cli/recognize.ts",
+    "recognize-team": "tsx src/cli/recognize-team.ts",
     "serve": "tsx server/engine-server.ts",
     "test": "vitest run",
     "test:watch": "vitest",

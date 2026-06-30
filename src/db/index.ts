@@ -69,6 +69,19 @@ export function resolveMoveId(input: string): string {
   return moveByKo[key] ?? moveByKo[key.replace(/\s+/g, "")] ?? key;
 }
 
+const itemByKo: Record<string, string> = {};
+for (const [id, it] of Object.entries(itemDict)) {
+  itemByKo[it.name_ko] = id;
+  itemByKo[it.name_ko.replace(/\s+/g, "")] = id;
+}
+/** 영문 id 또는 한국어 도구명 → id. 미등록이면 null. */
+export function resolveItemId(input?: string): string | null {
+  if (!input) return null;
+  const key = input.trim();
+  if (itemDict[key]) return key;
+  return itemByKo[key] ?? itemByKo[key.replace(/\s+/g, "")] ?? null;
+}
+
 export const db = {
   species(id: string): SpeciesData {
     const s = speciesDict[resolveSpeciesId(id)];

@@ -13,6 +13,8 @@ import { recommendPicks } from "../src/engine/teampick.js";
 import { adviseTurn } from "../src/engine/turn.js";
 import { explainPicks, explainTurn } from "../src/llm/coach.js";
 import { llmStatus } from "../src/llm/upstage.js";
+import { ocrImageBuffer } from "../src/recognition/ocr.js";
+import { parseBattleState } from "../src/recognition/parse.js";
 import type { TeamPreviewInput, BattleState } from "../src/types.js";
 
 const PORT = Number(process.env.PORT ?? 8787);
@@ -33,6 +35,15 @@ function readBody(req: IncomingMessage): Promise<string> {
     let data = "";
     req.on("data", (c) => (data += c));
     req.on("end", () => resolve(data));
+    req.on("error", reject);
+  });
+}
+
+function readBodyBuffer(req: IncomingMessage): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => chunks.push(c));
+    req.on("end", () => resolve(Buffer.concat(chunks)));
     req.on("error", reject);
   });
 }
@@ -62,7 +73,21 @@ const server = createServer(async (req, res) => {
       return send(res, 200, { ...advice, explanation });
     }
 
-    return send(res, 404, { error: "not found", routes: ["/health", "POST /pick", "POST /advise"] });
+    // 화면 스크린샷(이미지 바이트) → OCR → BattleState → (옵션) 턴 추천
+    // body: 원본 이미지 바이트 (Content-Type: image/png 등).  ?advise=1 이면 추천까지.
+    if (req.method === "POST" && url.startsWith("/recognize")) {
+      const buf = await readBodyBuffer(req);
+      if (buf.length === 0) return send(res, 400, { error: "empty image body" });
+      const ocr = await ocrImageBuffer(new Uint8Array(buf));
+      const recognized = parseBattleState(ocr);
+      const wantAdvise = url.includes("advise=1");
+      if (!wantAdvise) return send(res, 200, recognized);
+      const advice = adviseTurn(recognized.battleState);
+      const explanation = await explainTurn(advice);
+      return send(res, 200, { recognized, advice: { ...advice, explanation } });
+    }
+
+    return send(res, 404, { error: "not found", routes: ["/health", "POST /pick", "POST /advise", "POST /recognize"] });
   } catch (err) {
     return send(res, 400, { error: (err as Error).message });
   }

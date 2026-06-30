@@ -6,10 +6,13 @@ import android.graphics.Bitmap
  * 화면 인식 레이어 (기획서 §5-1 Perception).
  * 캡처된 비트맵 → 엔진이 먹을 수 있는 BattleState/TeamPreview JSON 으로 변환.
  *
- * ⚠️ 이 변환(스프라이트→포켓몬 식별, HP% OCR)이 프로젝트에서 가장 어려운 R&D 부분이다.
- *    아래 두 구현은 "배관(pipeline)"을 먼저 완성해 두기 위한 것이며, 정확한 인식은 후속 작업:
+ * ✅ 기본 경로는 서버다: OverlayService 가 스크린샷 PNG 를 EngineClient.recognizeAndAdvise() 로
+ *    보내면, 서버가 Upstage Document OCR → BattleState 파싱(src/recognition/*) → 추천까지 한다.
+ *    (이미 src/recognition 으로 구현·검증됨: OCR 로 HP%/실수치/이름 추출)
+ *
+ * ⚠️ 이 파일은 "온디바이스 인식" 대안의 자리(현재 미연결)다. 향후 지연/비용을 더 줄이려면:
  *      - 팀프리뷰: 고정 스프라이트 템플릿 매칭 / 소형 CNN 분류기 (온디바이스 TFLite)
- *      - 배틀: HP 숫자 OCR (Upstage Document OCR) + 타이틀/상태이상 아이콘 분류
+ *      - 배틀: HP 숫자 OCR + 상태이상 아이콘 분류를 온디바이스로 이식
  */
 interface BattleRecognizer {
     /** 배틀 화면 → BattleState JSON. 인식 실패 시 null. */

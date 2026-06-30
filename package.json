@@ -11,6 +11,7 @@
     "pick": "tsx src/cli/pick.ts",
     "advise": "tsx src/cli/advise.ts",
     "calc": "tsx src/cli/calc.ts",
+    "recognize": "tsx src/cli/recognize.ts",
     "serve": "tsx server/engine-server.ts",
     "test": "vitest run",
     "test:watch": "vitest",

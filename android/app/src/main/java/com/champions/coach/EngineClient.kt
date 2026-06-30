@@ -24,6 +24,34 @@ class EngineClient(private val baseUrl: String = BuildConfig.ENGINE_BASE_URL) {
     data class TurnResult(val oneLiner: String, val explanation: String?, val options: List<String>)
     data class PickResult(val picks: List<String>, val winCondition: String, val explanation: String?)
 
+    /**
+     * POST /recognize?advise=1 — 스크린샷 PNG 바이트를 보내면
+     * 서버가 Upstage OCR → BattleState → 턴 추천까지 끝내서 돌려준다.
+     * (앱은 캡처·전송만, 무거운 OCR/추론은 서버. 기획서 §7)
+     */
+    fun recognizeAndAdvise(png: ByteArray): TurnResult {
+        val req = Request.Builder()
+            .url("$baseUrl/recognize?advise=1")
+            .post(png.toRequestBody("image/png".toMediaType()))
+            .build()
+        http.newCall(req).execute().use { resp ->
+            val text = resp.body?.string().orEmpty()
+            require(resp.isSuccessful) { "인식 응답 ${resp.code}: $text" }
+            val advice = JSONObject(text).optJSONObject("advice") ?: JSONObject()
+            val arr = advice.optJSONArray("options")
+            val opts = ArrayList<String>()
+            if (arr != null) for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                opts.add(o.optString("moveName") + " " + o.optString("koLabel"))
+            }
+            return TurnResult(
+                oneLiner = advice.optString("oneLiner"),
+                explanation = advice.optStringOrNull("explanation"),
+                options = opts,
+            )
+        }
+    }
+
     /** POST /advise — 턴 추천. */
     fun advise(battleStateJson: String): TurnResult {
         val body = post("/advise", battleStateJson)

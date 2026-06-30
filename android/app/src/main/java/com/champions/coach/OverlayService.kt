@@ -54,7 +54,6 @@ class OverlayService : Service() {
     private var card: TextView? = null
 
     private val tts by lazy { CoachTts(this) }
-    private val recognizer: BattleRecognizer = DemoRecognizer() // 인식기 교체 지점
     private val engine = EngineClient()
 
     private var busy = false
@@ -145,11 +144,11 @@ class OverlayService : Service() {
                 finishTap("화면 캡처 실패")
                 return@captureOnce
             }
-            // ③ 인식 → ④ 엔진 호출 (네트워크는 IO 스레드)
+            // ③ 스크린샷 → 서버(Upstage OCR→BattleState→추천). 네트워크/인코딩은 백그라운드.
             scope.launch {
                 val result = withContext(Dispatchers.IO) {
-                    val stateJson = recognizer.recognizeBattle(bitmap) ?: return@withContext null
-                    runCatching { engine.advise(stateJson) }.getOrNull()
+                    val png = bitmap.toPng()
+                    runCatching { engine.recognizeAndAdvise(png) }.getOrNull()
                 }
                 if (result == null) {
                     finishTap("인식/엔진 호출 실패 — 서버 주소 확인")
@@ -213,6 +212,12 @@ private const val Activity_RESULT_CANCELED = 0
 
 private fun firstSentence(text: String): String =
     text.split("\n", ". ", "。").firstOrNull()?.take(60) ?: text
+
+private fun Bitmap.toPng(): ByteArray {
+    val stream = java.io.ByteArrayOutputStream()
+    compress(Bitmap.CompressFormat.PNG, 100, stream)
+    return stream.toByteArray()
+}
 
 private fun String.toColorIntHex(): String = "#$this"
 

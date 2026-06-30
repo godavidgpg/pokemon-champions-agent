@@ -100,7 +100,15 @@ cp .env.example .env
   npm run serve     # http://localhost:8787
   curl -X POST localhost:8787/advise -H "Content-Type: application/json" --data @examples/battle-state.json
   curl -X POST localhost:8787/pick   -H "Content-Type: application/json" --data @examples/team-preview.json
+  # 스크린샷 → OCR → BattleState → 추천 (이미지 바이트 전송)
+  curl -X POST "localhost:8787/recognize?advise=1" -H "Content-Type: image/png" --data-binary @screenshot.png
   ```
+- **인식 레이어** (`src/recognition/`) — **Upstage Document OCR** 로 화면을 읽어 BattleState 로 변환. **검증됨**.
+  ```bash
+  npm run recognize -- screenshot.png --advise
+  ```
+  - OCR 이 단어+바운딩박스를 주면(`ocr.ts`), 이름을 퍼지 매칭(`match.ts`)하고, **HP가 `%`면 상대·실수치(201/201)면 나**라는 규칙(기획서 §1)으로 self/opp 를 가른다(`parse.ts`).
+  - ❌ Solar 비전(이미지 입력)은 미지원이라, 인식은 **OCR + 공간 파싱** 경로로 구현.
 - **Android 오버레이 앱** (`android/`) — 게임 위 코치 버블 탭 → 화면 1회 캡처 → 인식 → 엔진 호출 → 카드+음성.
   MediaProjection + SYSTEM_ALERT_WINDOW + 포그라운드 서비스 + TTS 배관 완성(소스 스캐폴드). 빌드는 `android/README.md` 참고.
   화면→BattleState **인식 레이어**가 핵심 R&D로 남아 있으며(`Recognizer.kt`), 현재는 데모 인식기로 전체 흐름을 시연합니다.
@@ -113,8 +121,8 @@ cp .env.example .env
 ## 로드맵 (기획서 §7)
 
 - **Phase 0–1 (완료)**: 지식베이스 + 계산·추론 코어 + CLI/서버 검증 ✅
-- **Phase 2 (진행 중)**: Android Tier 1 — 버블 탭 캡처 + 오버레이 + TTS + 엔진 연동 ✅ 배관 / ⬜ 인식
-- **Phase 3**: 자동 트리거(perceptual hash) + HP OCR(Upstage Document OCR 후보)
+- **Phase 2 (진행 중)**: Android Tier 1 — 버블 탭 캡처 + 오버레이 + TTS + 엔진 연동 ✅ 배관 / ✅ OCR 인식(서버)
+- **Phase 3**: 자동 트리거(perceptual hash) + HP OCR ✅(Upstage Document OCR) + 스프라이트 식별(팀프리뷰)
 - **Phase 4**: 배틀 전반 인식 + 정보전 메타 레이어(임베딩)
 - **Phase 5**: 더블(2v2)
 

@@ -91,10 +91,29 @@ cp .env.example .env
 
 ---
 
+## 엔진 서버 + Android 앱 (Phase 2 진행 중)
+
+실시간 배틀에서 쓰려면 화면 인식·오버레이가 필요합니다. 그 첫 단계로:
+
+- **엔진 서버** (`server/engine-server.ts`) — 완성된 추론 엔진을 HTTP로 노출. **지금 실행·검증 가능**.
+  ```bash
+  npm run serve     # http://localhost:8787
+  curl -X POST localhost:8787/advise -H "Content-Type: application/json" --data @examples/battle-state.json
+  curl -X POST localhost:8787/pick   -H "Content-Type: application/json" --data @examples/team-preview.json
+  ```
+- **Android 오버레이 앱** (`android/`) — 게임 위 코치 버블 탭 → 화면 1회 캡처 → 인식 → 엔진 호출 → 카드+음성.
+  MediaProjection + SYSTEM_ALERT_WINDOW + 포그라운드 서비스 + TTS 배관 완성(소스 스캐폴드). 빌드는 `android/README.md` 참고.
+  화면→BattleState **인식 레이어**가 핵심 R&D로 남아 있으며(`Recognizer.kt`), 현재는 데모 인식기로 전체 흐름을 시연합니다.
+
+## 실전에서 쓰는 법 (현재 버전)
+
+- **선출 단계가 핵심**: 팀 프리뷰에서 양쪽 6마리가 공개되고 시간이 주어집니다. 내 6마리는 `examples/team-preview.json` 에 미리 저장해두고, 상대 6마리만 한국어로 바꿔 `npm run pick` → 추천 3선출.
+- **턴 중**: 손 입력은 시간제한상 빠듯 — 연습/복기, 또는 어려운 한 수 확인용. 실시간 오버레이는 위 Android 앱이 목표.
+
 ## 로드맵 (기획서 §7)
 
-- **Phase 0–1 (현재 레포)**: 지식베이스 + 계산·추론 코어 + CLI 검증 ✅
-- **Phase 2**: Android Tier 0/1 — 스크린샷 1탭 인식 + 오버레이 + TTS
+- **Phase 0–1 (완료)**: 지식베이스 + 계산·추론 코어 + CLI/서버 검증 ✅
+- **Phase 2 (진행 중)**: Android Tier 1 — 버블 탭 캡처 + 오버레이 + TTS + 엔진 연동 ✅ 배관 / ⬜ 인식
 - **Phase 3**: 자동 트리거(perceptual hash) + HP OCR(Upstage Document OCR 후보)
 - **Phase 4**: 배틀 전반 인식 + 정보전 메타 레이어(임베딩)
 - **Phase 5**: 더블(2v2)

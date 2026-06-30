@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">챔피언스 코치</string>
+    <string name="grant_overlay">오버레이 권한 허용</string>
+    <string name="start_coach">코칭 시작 (화면 캡처 허용)</string>
+    <string name="stop_coach">코칭 중지</string>
+    <string name="notif_title">챔피언스 코치 동작 중</string>
+    <string name="notif_text">버블을 탭하면 현재 화면을 분석합니다</string>
+</resources>
